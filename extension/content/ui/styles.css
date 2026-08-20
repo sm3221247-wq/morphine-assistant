@@ -1,0 +1,775 @@
+#wingman-root * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#wingman-root {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 2147483647 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', system-ui, sans-serif !important;
+  pointer-events: none !important;
+
+  /* Central Glassmorphism Design Tokens */
+  --glass-bg-base: 13, 16, 28;
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-subtle: rgba(255, 255, 255, 0.06);
+  --glass-border-hover: rgba(255, 255, 255, 0.22);
+  --glass-border-active: rgba(255, 255, 255, 0.32);
+  --glass-inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --glass-inner-highlight-subtle: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.38);
+  --glass-shadow-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.22);
+  --glass-card-bg: rgba(255, 255, 255, 0.03);
+  --glass-card-hover: rgba(255, 255, 255, 0.07);
+  --glass-btn-bg: rgba(255, 255, 255, 0.05);
+  --glass-btn-hover: rgba(255, 255, 255, 0.11);
+  --glass-btn-active: rgba(255, 255, 255, 0.03);
+  --glass-blur-default: 16px;
+  --glass-radius-lg: clamp(10px, 2.5cqw, 16px);
+  --glass-radius-md: clamp(8px, 2cqw, 12px);
+  --glass-radius-sm: clamp(5px, 1.5cqw, 7px);
+  --glass-radius-pill: 9999px;
+  --glass-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. MAIN WIDGET CONTAINER (TRUE 2D RESIZING & CONTAINER QUERIES)
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-widget {
+  pointer-events: all !important;
+  position: fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 260px !important;
+  max-width: 98vw !important;
+  min-height: 80px !important;
+  max-height: 98vh !important;
+  border-radius: var(--glass-radius-lg) !important;
+  box-shadow: var(--glass-shadow), var(--glass-inner-highlight) !important;
+  color: #f1f5f9 !important;
+  font-size: clamp(11.5px, 1.2cqw + 9px, 13px) !important;
+  user-select: none !important;
+  z-index: 2147483647 !important;
+  overflow: hidden !important;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease !important;
+
+  /* Container Query Context */
+  container-type: inline-size;
+  container-name: widget;
+}
+
+.wingman-widget.minimized {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* Custom Minimalist Scrollbar */
+.wingman-widget::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+.wingman-widget::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px !important;
+  transition: background 0.2s ease !important;
+}
+
+.wingman-widget::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32) !important;
+}
+
+.wingman-widget::-webkit-resizer {
+  background: transparent !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. 8-POINT 2D RESIZE HANDLES
+   ───────────────────────────────────────────────────────────── */
+
+.resize-handle {
+  position: absolute !important;
+  z-index: 9999 !important;
+  user-select: none !important;
+  background: transparent !important;
+}
+
+/* Edges */
+.resize-handle-n {
+  top: -3px !important;
+  left: 12px !important;
+  right: 12px !important;
+  height: 7px !important;
+  cursor: ns-resize !important;
+}
+
+.resize-handle-s {
+  bottom: -3px !important;
+  left: 12px !important;
+  right: 12px !important;
+  height: 7px !important;
+  cursor: ns-resize !important;
+}
+
+.resize-handle-e {
+  right: -3px !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 7px !important;
+  cursor: ew-resize !important;
+}
+
+.resize-handle-w {
+  left: -3px !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 7px !important;
+  cursor: ew-resize !important;
+}
+
+/* Corners */
+.resize-handle-nw {
+  top: -3px !important;
+  left: -3px !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: nwse-resize !important;
+}
+
+.resize-handle-ne {
+  top: -3px !important;
+  right: -3px !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: nesw-resize !important;
+}
+
+.resize-handle-sw {
+  bottom: -3px !important;
+  left: -3px !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: nesw-resize !important;
+}
+
+.resize-handle-se {
+  bottom: -3px !important;
+  right: -3px !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: nwse-resize !important;
+}
+
+.wingman-resize-corner {
+  position: sticky !important;
+  bottom: 0 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding: 0 4px 2px 0 !important;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. GLASS TEXTURE OVERLAY SYSTEM
+   ───────────────────────────────────────────────────────────── */
+
+.glass-texture-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  border-radius: inherit !important;
+  mix-blend-mode: soft-light !important;
+  transition: opacity 0.2s ease, background-image 0.2s ease !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. HEADER & TITLE (ADAPTIVE FROSTED GLASS)
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: clamp(6px, 1.8cqw, 10px) clamp(8px, 2.2cqw, 14px) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid var(--glass-border-subtle) !important;
+  box-shadow: var(--glass-inner-highlight-subtle) !important;
+  cursor: grab !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.wingman-header:active {
+  cursor: grabbing !important;
+}
+
+.wingman-title {
+  font-size: clamp(10px, 1.8cqw + 7px, 12px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #f8fafc !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+
+.wingman-header-actions {
+  display: flex !important;
+  gap: clamp(3px, 0.8cqw, 6px) !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. GLASS ICON CAPSULES & CONTAINERS (FLUID)
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-icon-btn,
+.glass-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--glass-btn-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-inner-highlight-subtle), var(--glass-shadow-sm) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  cursor: pointer !important;
+  padding: clamp(2px, 0.8cqw, 4px) clamp(4px, 1.2cqw, 7px) !important;
+  min-width: clamp(22px, 5cqw, 28px) !important;
+  height: clamp(22px, 5cqw, 28px) !important;
+  border-radius: var(--glass-radius-sm) !important;
+  font-size: clamp(10.5px, 1.2cqw + 8px, 12.5px) !important;
+  line-height: 1 !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  transition: var(--glass-transition) !important;
+  flex-shrink: 0 !important;
+}
+
+.wingman-icon-btn:hover,
+.glass-icon-btn:hover {
+  color: #ffffff !important;
+  background: var(--glass-btn-hover) !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--glass-inner-highlight), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+.wingman-icon-btn:active,
+.glass-icon-btn:active {
+  transform: scale(0.95) !important;
+  background: var(--glass-btn-active) !important;
+  box-shadow: none !important;
+}
+
+.wingman-icon-btn.active,
+.glass-icon-btn.active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: var(--glass-border-active) !important;
+  color: #ffffff !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. BODY & RESPONSIVE GRID LAYOUTS
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-body {
+  padding: clamp(8px, 2cqw, 14px) clamp(8px, 2.2cqw, 14px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(6px, 1.5cqw, 10px) !important;
+  min-width: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+}
+
+/* Fluid Multi-Column Grid for AI Suggestions */
+.suggestions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)) !important;
+  gap: clamp(6px, 1.5cqw, 10px) !important;
+  width: 100% !important;
+}
+
+/* Fluid Multi-Column Grid for Automation & Tool Panels */
+.automation-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+  gap: clamp(6px, 1.5cqw, 10px) !important;
+  width: 100% !important;
+}
+
+.suggestion-card,
+.glass-card {
+  background: var(--glass-card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-inner-highlight-subtle), 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  border-radius: var(--glass-radius-md) !important;
+  padding: clamp(6px, 1.5cqw, 10px) clamp(8px, 1.8cqw, 12px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(4px, 1cqw, 6px) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  transition: var(--glass-transition) !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.suggestion-card:hover,
+.glass-card:hover {
+  background: var(--glass-card-hover) !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--glass-inner-highlight), 0 4px 16px rgba(0, 0, 0, 0.24) !important;
+}
+
+.suggestion-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: clamp(9.5px, 1.2cqw + 7px, 10.5px) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  flex-wrap: wrap !important;
+}
+
+.suggestion-text {
+  font-size: clamp(11.5px, 1.4cqw + 8.5px, 13px) !important;
+  line-height: 1.45 !important;
+  color: #f8fafc !important;
+  cursor: pointer !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.suggestion-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. FROSTED GLASS BUTTONS & INPUTS (FLUID)
+   ───────────────────────────────────────────────────────────── */
+
+.suggestion-btn,
+.glass-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--glass-btn-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-inner-highlight-subtle), 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+  color: #e2e8f0 !important;
+  border-radius: var(--glass-radius-sm) !important;
+  padding: clamp(3px, 0.8cqw, 5px) clamp(6px, 1.5cqw, 10px) !important;
+  font-size: clamp(10px, 1.2cqw + 7px, 11.5px) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  transition: var(--glass-transition) !important;
+  white-space: nowrap !important;
+}
+
+.suggestion-btn:hover,
+.glass-btn:hover {
+  background: var(--glass-btn-hover) !important;
+  border-color: var(--glass-border-hover) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--glass-inner-highlight), 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.suggestion-btn:active,
+.glass-btn:active {
+  transform: scale(0.97) !important;
+  background: var(--glass-btn-active) !important;
+}
+
+.glass-input,
+.glass-select {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--glass-radius-sm) !important;
+  color: #ffffff !important;
+  padding: clamp(4px, 1cqw, 7px) clamp(6px, 1.5cqw, 10px) !important;
+  font-size: clamp(10.5px, 1.2cqw + 8px, 12px) !important;
+  outline: none !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  transition: var(--glass-transition) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.glass-input:focus,
+.glass-select:focus {
+  border-color: var(--glass-border-active) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12), var(--glass-inner-highlight) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. SPEAKER CONTAINER & AUDIO VISUALIZER
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-speaker {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: clamp(6px, 1.5cqw, 10px) !important;
+  padding: clamp(5px, 1.2cqw, 8px) clamp(6px, 1.5cqw, 10px) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--glass-border-subtle) !important;
+  border-radius: var(--glass-radius-md) !important;
+  backdrop-filter: blur(6px) !important;
+  min-width: 0 !important;
+}
+
+.wingman-speaker-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: clamp(20px, 4.5cqw, 26px) !important;
+  height: clamp(20px, 4.5cqw, 26px) !important;
+  background: var(--glass-btn-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--glass-radius-sm) !important;
+  font-size: clamp(11px, 1.5cqw + 7px, 13px) !important;
+  margin-top: 1px !important;
+  box-shadow: var(--glass-inner-highlight-subtle) !important;
+  flex-shrink: 0 !important;
+}
+
+.wingman-speaker-content {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.wingman-speaker-label {
+  font-size: clamp(9px, 1.2cqw + 6px, 10.5px) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  margin-bottom: 2px !important;
+}
+
+.wingman-speaker-text {
+  font-size: clamp(11.5px, 1.3cqw + 8.5px, 13px) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  line-height: 1.4 !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.visualizer {
+  display: inline-flex !important;
+  gap: 2.5px !important;
+  align-items: center !important;
+  height: 16px !important;
+  padding: 2px 4px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--glass-border-subtle) !important;
+  border-radius: var(--glass-radius-sm) !important;
+  flex-shrink: 0 !important;
+}
+
+.visualizer-bar {
+  width: 3px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 2px !important;
+  animation: visualizer-bounce 1s infinite ease-in-out !important;
+}
+
+.visualizer-bar:nth-child(1) { height: 6px !important; animation-delay: 0s !important; }
+.visualizer-bar:nth-child(2) { height: 12px !important; animation-delay: 0.15s !important; }
+.visualizer-bar:nth-child(3) { height: 8px !important; animation-delay: 0.3s !important; }
+
+@keyframes visualizer-bounce {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+  50% { transform: scaleY(1.2); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. FOOTER, STATUS INDICATORS & MODALS
+   ───────────────────────────────────────────────────────────── */
+
+.wingman-divider {
+  height: 1px !important;
+  background: var(--glass-border-subtle) !important;
+  margin: 2px 0 !important;
+}
+
+.wingman-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: clamp(6px, 1.5cqw, 8px) clamp(8px, 2.2cqw, 14px) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-top: 1px solid var(--glass-border-subtle) !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 10 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.status-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: clamp(9.5px, 1.2cqw + 7px, 11px) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  white-space: nowrap !important;
+}
+
+.status-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  transition: var(--glass-transition) !important;
+  flex-shrink: 0 !important;
+}
+
+.status-dot.active {
+  background: #4ade80 !important;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6) !important;
+}
+
+.status-dot.error {
+  background: #f87171 !important;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.6) !important;
+}
+
+.status-dot.inactive {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.wingman-start-screen {
+  padding: clamp(12px, 3cqw, 20px) clamp(8px, 2cqw, 14px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-align: center !important;
+}
+
+.wingman-start-title {
+  font-size: clamp(11.5px, 1.4cqw + 8px, 13px) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  line-height: 1.4 !important;
+}
+
+.wingman-start-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid var(--glass-border-hover) !important;
+  box-shadow: var(--glass-inner-highlight), var(--glass-shadow-sm) !important;
+  color: #ffffff !important;
+  border-radius: var(--glass-radius-md) !important;
+  padding: clamp(6px, 1.5cqw, 9px) clamp(12px, 3cqw, 18px) !important;
+  font-size: clamp(11.5px, 1.3cqw + 8px, 13px) !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: var(--glass-transition) !important;
+}
+
+.wingman-start-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: var(--glass-border-active) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--glass-inner-highlight), 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.wingman-start-btn:active {
+  transform: scale(0.97) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.wingman-init-steps {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 4px 0 !important;
+  width: 100% !important;
+}
+
+.init-step {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: clamp(10.5px, 1.2cqw + 7.5px, 12px) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  padding: 4px 8px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--glass-border-subtle) !important;
+  border-radius: var(--glass-radius-sm) !important;
+}
+
+.init-step.done {
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.25) !important;
+}
+
+.init-step.error {
+  color: #f87171 !important;
+  border-color: rgba(248, 113, 113, 0.25) !important;
+}
+
+.init-step.in-progress {
+  color: rgba(255, 255, 255, 0.95) !important;
+  border-color: var(--glass-border-hover) !important;
+}
+
+.ai-processing {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: clamp(10.5px, 1.2cqw + 7.5px, 12px) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  padding: 6px 8px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--glass-border-subtle) !important;
+  border-radius: var(--glass-radius-sm) !important;
+}
+
+.ai-spinner {
+  width: 12px !important;
+  height: 12px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  border-top-color: #ffffff !important;
+  border-radius: 50% !important;
+  animation: wingman-spin 0.8s linear infinite !important;
+}
+
+.wingman-error {
+  padding: 8px 12px !important;
+  font-size: clamp(10.5px, 1.2cqw + 7.5px, 12px) !important;
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-radius: var(--glass-radius-sm) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10. CONTAINER QUERIES: ADAPTIVE BREAKPOINTS
+   ───────────────────────────────────────────────────────────── */
+
+/* Ultra-Compact Mode (When resized < 300px) */
+@container widget (max-width: 300px) {
+  .wingman-header-actions {
+    gap: 3px !important;
+  }
+  .wingman-icon-btn,
+  .glass-icon-btn {
+    min-width: 22px !important;
+    height: 22px !important;
+    padding: 2px 4px !important;
+    font-size: 10.5px !important;
+  }
+  .wingman-title {
+    font-size: 10px !important;
+    max-width: 100px !important;
+  }
+  .suggestion-actions {
+    justify-content: stretch !important;
+  }
+  .suggestion-btn {
+    flex: 1 1 auto !important;
+    text-align: center !important;
+  }
+}
+
+/* Expanded Multi-Column Mode (When resized > 480px) */
+@container widget (min-width: 480px) {
+  .suggestions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  }
+  .automation-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Wide Desktop Expansion (When resized > 660px) */
+@container widget (min-width: 660px) {
+  .suggestions-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. VIEWPORT MEDIA QUERIES & ACCESSIBILITY
+   ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .wingman-widget {
+    min-width: 92vw !important;
+    max-width: 96vw !important;
+  }
+}
+
+@media (max-height: 500px) {
+  .wingman-widget {
+    max-height: 94vh !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes wingman-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wingman-pulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes glass-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

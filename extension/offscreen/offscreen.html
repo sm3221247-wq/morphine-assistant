@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Wingman Audio Engine</title>
+  </head>
+  <body>
+    <!-- 
+      This offscreen document handles:
+      1. Microphone capture (getUserMedia)
+      2. WebSockets to Deepgram
+      3. Tab audio capture (via chrome.tabCapture stream ID)
+      
+      It runs continuously as long as the assistant is active.
+    -->
+    <script type="module" src="./audioEngine.ts"></script>
+  </body>
+</html>

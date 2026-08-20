@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Morphine Assistant",
+  "version": "0.1.0",
+  "description": "Morphine Assistant for Free4Talk",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Morphine Assistant"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://free4talk.com/*",
+        "*://*.free4talk.com/*"
+      ],
+      "js": ["content/pageBridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://free4talk.com/*",
+        "*://*.free4talk.com/*"
+      ],
+      "js": ["content/index.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "offscreen",
+    "tabCapture",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://free4talk.com/*",
+    "*://*.free4talk.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.deepgram.com/*",
+    "wss://api.deepgram.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "styles/*", "content/*"],
+      "matches": [
+        "*://free4talk.com/*",
+        "*://*.free4talk.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "cors_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

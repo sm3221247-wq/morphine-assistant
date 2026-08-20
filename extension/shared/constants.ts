@@ -1,0 +1,11 @@
+export const BACKEND_URL = 'http://localhost:3000';
+export const WINGMAN_CONTAINER_ID = 'wingman-root';
+export const OFFSCREEN_URL = 'offscreen/offscreen.html';
+export const CONTEXT_WINDOW_SIZE = 6;
+export const AI_DEBOUNCE_MS = 600;
+export const AI_COOLDOWN_MS = 1000;
+export const VAD_SILENCE_MS = 800;
+export const VAD_SPEECH_THRESHOLD = 0.002;
+export const DEEPGRAM_SAMPLE_RATE = 16000;
+export const DEEPGRAM_LANGUAGE = 'en-US';
+export const DEEPGRAM_MODEL = 'nova-2';
